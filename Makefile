@@ -23,3 +23,13 @@ coverage: data
 	@set -eu; tmp=$$(mktemp build/coverage.XXXXXX); trap 'rm -f "$$tmp"' EXIT; \
 	$(PYTHON) station_coverage.py "$(ARCHIVE)" --year 2015 > "$$tmp"; \
 	mv "$$tmp" build/coverage-2015.csv
+
+.venv/.plotting-ready: requirements.lock
+	$(PYTHON) -m venv .venv
+	.venv/bin/python -m pip install --disable-pip-version-check -r requirements.lock
+	touch $@
+
+.PHONY: reproduce
+reproduce: coverage .venv/.plotting-ready
+	$(PYTHON) analyze.py
+	.venv/bin/python plot_results.py

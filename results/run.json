@@ -1,0 +1,22 @@
+{
+  "seed": 501,
+  "train_start": "2015-01-01T00",
+  "test_start": "2015-07-01T00",
+  "test_end_exclusive": "2016-01-01T00",
+  "target": "Dingling",
+  "primary": "Shunyi",
+  "backup": "Tiantan",
+  "model_intercept_slope": {
+    "Shunyi": [
+      6.684144865049184,
+      0.7417323010880048
+    ],
+    "Tiantan": [
+      4.889790367798433,
+      0.7668089917315253
+    ]
+  },
+  "high_pollution_threshold": 164.0,
+  "units": "µg/m³",
+  "parent_blocks": 113
+}

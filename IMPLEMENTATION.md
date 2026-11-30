@@ -24,44 +24,51 @@ Download the 7.6 MB station archive from [UCI](https://doi.org/10.24432/C5RK5G).
 
 Use January–June for calibration. Select the target with greatest training coverage and the donor with greatest paired coverage, breaking ties alphabetically. Reserve July–December for scoring. Record the runner-up donor before looking at errors.
 
-- [ ] Rank stations using training timestamps only and store the deterministic tie-break result.
-- [ ] Save train/test boundaries and runner-up donor to the run manifest; check no test hour informed selection.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `freeze the experiment`.
+- [x] Rank stations using training timestamps only and store the deterministic tie-break result.
+- [x] Save train/test boundaries and runner-up donor to the run manifest; check no test hour informed selection.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `freeze the experiment`.
 
 ## 3. Build paired masks
 
 Sample disjoint complete stretches with visible boundaries and donor readings, using a fixed seed and starts spread across weeks and hours. From each start mask 1, 3, 6, 12 and 24 target hours in separate copies. Store episode IDs, boundary times and eligibility counts. Test a gap crossing midnight.
 
-- [ ] Generate eligible starts with visible left and right boundaries for every length.
-- [ ] Persist the seed and episode IDs; test disjoint parent blocks and nested mask alignment across midnight.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `build paired masks`.
+- [x] Generate eligible starts with visible left and right boundaries for every length.
+- [x] Persist the seed and episode IDs; test disjoint parent blocks and nested mask alignment across midnight.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `build paired masks`.
 
 ## 4. Implement estimators
 
 Interpolate linearly between visible target boundaries. Compare with a linear donor calibration fitted on paired training hours. Perturb hidden labels in a fixture and assert predictions stay fixed while scores change.
 
-- [ ] Design estimator inputs so hidden target values reach scoring only.
-- [ ] Test interpolation against a linear sequence and calibration against two stations with a known offset.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `implement estimators`.
+- [x] Design estimator inputs so hidden target values reach scoring only.
+- [x] Test interpolation against a linear sequence and calibration against two stations with a known offset.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `implement estimators`.
 
 ## 5. Score and explain
 
 Compute mean absolute error per outage. Plot donor minus interpolation error by gap length with weekly summaries and episode counts. Keep nested masks together. Inspect the biggest win and loss at 12 hours. Repeat with two-week aggregation, the runner-up donor and leave-one-week-out summaries.
 
-- [ ] Export one paired MAE difference per episode and length; aggregate by week and two-week periods.
-- [ ] Repeat with the backup donor on common support and label the largest 12-hour differences.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `score and explain`.
+- [x] Export one paired MAE difference per episode and length; aggregate by week and two-week periods.
+- [x] Repeat with the backup donor on common support and label the largest 12-hour differences.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `score and explain`.
 
 ## 6. Assess selection
 
 Report natural outage lengths, simultaneous failures and excluded blocks by month. If one week drives the apparent crossover, report an episode-specific result. State that errors on real missing values remain unknown.
 
-- [ ] Compare actual outages against artificial mask eligibility by month.
-- [ ] Document which simultaneous failures cannot be evaluated and whether removing one week changes the interpretation.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `assess selection`.
+- [x] Compare actual outages against artificial mask eligibility by month.
+- [x] Document which simultaneous failures cannot be evaluated and whether removing one week changes the interpretation.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `assess selection`.
 
 ## 7. Reproduce and release
 
-- [ ] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
-- [ ] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
-- [ ] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
+- [x] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
+- [x] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
+- [x] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
+
+## Verification record
+
+- Setup and coverage: `make data coverage` verified the UCI digest and 105,120 expected station-hours. Archive fetching and fixtures are also included in `make test reproduce`.
+- Protocol and estimators: the training-only station rule selected Dingling, Shunyi and Tiantan. The saved run manifest records boundaries, models and seed. Nine local fixture tests passed, including absent hours, disjoint mask boundaries and hidden truth isolation.
+- Evaluation and sensitivity: the [main table](results/main_table.csv) includes 113 paired episodes per duration. [Sensitivity results and error examples](README.md) document weekly variation, common-support donors and actual missingness.
+- Reproduction: `make test reproduce` in a clean clone regenerated the versioned results. `git diff --exit-code` confirmed identical outputs. The GitHub Actions workflow runs the same local fixture command; hosted execution awaits publication by Suprav.

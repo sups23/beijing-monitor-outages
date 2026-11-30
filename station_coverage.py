@@ -16,7 +16,7 @@ ABSENT = object()
 HOUR = timedelta(hours=1)
 
 
-def summarize_station(stream, station, year):
+def read_hours(stream, station, year):
     start = datetime(year, 1, 1)
     expected = (datetime(year + 1, 1, 1) - start).days * 24
     hours = [ABSENT] * expected
@@ -42,6 +42,11 @@ def summarize_station(stream, station, year):
         except (TypeError, ValueError) as error:
             raise ValueError(f"{station}, row {reader.line_num}: {error}") from error
 
+    return hours
+
+
+def summarize_hours(hours, station, year):
+    expected = len(hours)
     absent = hours.count(ABSENT)
     missing = hours.count(None)
     return {
@@ -55,22 +60,31 @@ def summarize_station(stream, station, year):
     }
 
 
-def audit(path, year):
+def summarize_station(stream, station, year):
+    return summarize_hours(read_hours(stream, station, year), station, year)
+
+
+def load_year(path, year):
     with ZipFile(path) as outer:
         with ZipFile(io.BytesIO(outer.read(STATION_ARCHIVE))) as archive:
-            summaries = {}
+            stations = {}
             for member in archive.infolist():
                 match = STATION_FILE.fullmatch(PurePosixPath(member.filename).name)
                 if not match:
                     continue
                 station = match.group(1)
-                if station in summaries:
+                if station in stations:
                     raise ValueError(f"duplicate file for {station}")
                 with archive.open(member) as raw, io.TextIOWrapper(raw, newline="") as stream:
-                    summaries[station] = summarize_station(stream, station, year)
-            if len(summaries) != 12:
-                raise ValueError(f"expected 12 station files, found {len(summaries)}")
-            return [summaries[station] for station in sorted(summaries)]
+                    stations[station] = read_hours(stream, station, year)
+            if len(stations) != 12:
+                raise ValueError(f"expected 12 station files, found {len(stations)}")
+            return stations
+
+
+def audit(path, year):
+    stations = load_year(path, year)
+    return [summarize_hours(stations[name], name, year) for name in sorted(stations)]
 
 
 if __name__ == "__main__":

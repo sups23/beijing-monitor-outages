@@ -11,3 +11,12 @@ make data
 ```
 
 See [source and attribution](SOURCE.md) and [implementation tasks](IMPLEMENTATION.md).
+
+## Coverage audit
+
+```sh
+make test coverage
+cat build/coverage-2015.csv
+```
+
+The 12 stations contain a row for all 105,120 expected station-hours in 2015. Of these, 102,993 report a PM₂.₅ value and 2,127 have a missing concentration. Observed readings range from 8,428 to 8,651 hours per station. The annual counts establish input coverage. Station-pair selection will use January–June alone. Outage reconstruction errors have yet to be evaluated. [Data source](SOURCE.md)

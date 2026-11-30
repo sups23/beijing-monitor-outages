@@ -16,9 +16,9 @@ This repository is already initialized on main. Work in task order. Check off a 
 
 Download the 7.6 MB station archive from [UCI](https://doi.org/10.24432/C5RK5G). The release covers 12 Beijing stations from March 2013 through February 2017. Start with 2015. Parse station, hourly timestamps and PM₂.₅ in µg/m³. Expand to a complete hourly index and distinguish absent rows from reported zeros. Test a duplicate and a missing hour. Credit Song Chen and retain CC BY 4.0 attribution.
 
-- [ ] Read the main station ZIP and validate calendar fields, unique station-hours and reported missing values.
-- [ ] Produce a 2015 station coverage table; include a fixture with an absent hour and a true zero.
-- [ ] Review the output against the research question and record the command and outcome. Suggested commit subject: `load and audit`.
+- [x] Read the main station ZIP and validate calendar fields, unique station-hours and reported missing values.
+- [x] Produce a 2015 station coverage table; include a fixture with an absent hour and a true zero.
+- [x] Review the output against the research question and record the command and outcome. Suggested commit subject: `load and audit`.
 
 ## 2. Freeze the experiment
 

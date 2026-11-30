@@ -62,7 +62,7 @@ Report natural outage lengths, simultaneous failures and excluded blocks by mont
 
 ## 7. Reproduce and release
 
-- [x] Run fixture checks in CI and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
+- [x] Configure CI fixture checks, verify the same command locally, and run make reproduce from a clean checkout with pinned public inputs. Save the main figure, results table, runtime and input manifest.
 - [x] Open the README with the question, empirical figure and finding. Include units, counts, exclusions and the strongest sensitivity check. Only claim results actually observed.
 - [x] Update CONTRIBUTIONS.md with Suprav’s decisions and AI assistance; review attribution and code licensing before Suprav publishes. Commit the verified results and documentation.
 
